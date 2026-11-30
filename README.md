@@ -1,71 +1,97 @@
-[README.md](https://github.com/user-attachments/files/24537209/README.md)
-# SBSP API - Projeto Integrador
+# Fintech-SBSP (FlowBank)
 
-API desenvolvida em **Spring Boot** para simular funcionalidades de um sistema de clientes, compras, login e saldo.  
-Os dados são armazenados em memória através do `MemoryStore`.
+Sistema web de simulação bancária desenvolvido como Projeto Integrador, unindo uma interface front-end interativa a uma API REST em Java com Spring Boot. A aplicação permite o cadastro de clientes, autenticação segura, registro de compras/créditos e consulta de saldo e extrato detalhado.
 
-## Integrantes do Grupo
+## Funcionalidades
 
-- **Fernando Ribeiro Todaro - 312411785**  
-- **Bruna Izabel Uchechukwu Tony - 312410474**  
-- **Miguel Henrique Semensato - 312411876**
+- **Cadastro e consulta de clientes:** criação de contas e listagem geral ou por ID.
+- **Autenticação segura:** login por CPF e senha com criptografia via `BCryptPasswordEncoder`.
+- **Gestão de transações:** registro de compras/créditos e histórico por cliente.
+- **Saldo e extrato:** consulta de saldo atual e extrato detalhado.
+- **Armazenamento em memória:** persistência leve via `MemoryStore` com carga inicial automática de usuários para teste.
 
----
+## Tecnologias Utilizadas
 
-## Estrutura do Projeto
+**Front-end:**
+- HTML5
+- Tailwind CSS
+- JavaScript
 
-A organização do código foi feita separando responsabilidades:
+**Back-end (API):**
+- Java 17+
+- Spring Boot (Web & Security Crypto)
+- Maven / Maven Wrapper (`mvnw`)
 
-### Pacotes
-- **controller:** contém os controllers responsáveis pelas rotas HTTP.
-- **service:** contém a lógica principal (ex.: cálculo de saldo).
-- **model:** contém as classes que representam os dados do sistema.
-- **store:** funciona como banco de dados em memória, guardando clientes e compras.
+## Arquitetura do Projeto
 
----
+```text
+Fintech-SBSP/
+└── SBSP/
+    ├── sbsp/               # Aplicação Front-end (interface e lógica do cliente)
+    │   └── sbsp-html/      # Páginas HTML, estilização e scripts
+    └── sbsp-api/           # API REST em Spring Boot
+        └── src/main/java/com/sbsp/api/
+            ├── SbspApiApplication.java
+            └── micro/
+                ├── controller/  # Rotas HTTP (Endpoints)
+                ├── service/     # Regras de negócio e cálculo de saldo
+                ├── model/       # Entidades (Cliente, Compra)
+                └── store/       # Banco de dados em memória (MemoryStore)
+```
 
-## Endpoints Disponíveis
+## Endpoints da API
 
-### **Clientes**
-- `POST /api/clientes` → Cadastra cliente
-- `GET /api/clientes` → Lista clientes
-- `GET /api/clientes/{id}` → Busca cliente por ID
+| Recurso | Método | Rota | Descrição |
+| :--- | :--- | :--- | :--- |
+| **Clientes** | `POST` | `/api/clientes` | Cadastra um novo cliente |
+| **Clientes** | `GET` | `/api/clientes` | Lista todos os clientes |
+| **Clientes** | `GET` | `/api/clientes/{id}` | Busca um cliente por ID |
+| **Login** | `POST` | `/api/login` | Autentica cliente por CPF e senha |
+| **Compras** | `POST` | `/api/compras` | Registra uma compra ou crédito |
+| **Compras** | `GET` | `/api/compras?clienteId={id}` | Lista compras de um cliente |
+| **Saldo** | `GET` | `/api/saldo/{clienteId}` | Retorna o saldo atual |
+| **Saldo** | `GET` | `/api/saldo/detalhado/{clienteId}` | Retorna saldo + extrato detalhado |
 
-### **Compras**
-- `POST /api/compras` → Registra compra/crédito
-- `GET /api/compras?clienteId={id}` → Lista compras por cliente
-
-### **Login**
-- `POST /api/login` → Autentica cliente por CPF e senha
-
-### **Saldo**
-- `GET /api/saldo/{clienteId}` → Retorna saldo atual
-- `GET /api/saldo/detalhado/{clienteId}` → Retorna saldo + extrato detalhado
-
----
-
-## Como rodar a API
+## Como Executar o Projeto
 
 ### Pré-requisitos
-- Java 17+ (ou o Java compatível com seu Spring)
-- Maven (ou usar o wrapper `mvnw`)
-- Python 3.13.9 
+- **Java 17+**
+- **Python 3** (para subir o servidor local do front-end)
+- **Maven** (opcional, o projeto já inclui o wrapper `mvnw`)
 
-##  Como Rodar a API
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/biut07/Fintech-SBSP.git
+cd Fintech-SBSP
+```
 
-# **Iniciar API (Spring Boot)**
-PS C:\onde-esta-o-arquivo\Projeto\sbsp-api>
+### 2. Iniciar a API (Back-end)
+No terminal, acesse a pasta da API e execute o Spring Boot:
+```bash
+cd SBSP/sbsp-api
+./mvnw spring-boot:run
+```
+*(No Windows PowerShell, utilize `.\mvnw spring-boot:run`)*
 
-.\mvnw spring-boot:run
+A API ficará disponível em: `http://localhost:8080`
 
-# A API ficará disponível em:
-http://localhost:8080
-
-
-# **Iniciar Front-end (LocalHost)**
-cd "C:\onde-esta-o-arquivo\Projeto\sbsp\sbsp-html"
-
+### 3. Iniciar o Front-end
+Em um **segundo terminal**, acesse a pasta do front-end e suba o servidor local:
+```bash
+cd SBSP/sbsp/sbsp-html
 python -m http.server 5500
+```
 
-# O front-end ficará acessível em:
-http://localhost:5500
+A aplicação ficará acessível em: `http://localhost:5500`
+
+### Dados para Teste
+Ao iniciar a API, usuários de teste são carregados automaticamente em memória. Exemplo de acesso:
+- **CPF:** `12345678901`
+- **Senha:** `joao123`
+
+## Autores
+
+Projeto desenvolvido em equipe:
+- **Bruna Izabel Uchechukwu Tony** — Desenvolvimento Front-end (lógica e interface)
+- **Fernando Ribeiro Todaro**
+- **Miguel Henrique Semensato**
