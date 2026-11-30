@@ -5,9 +5,9 @@ Os dados são armazenados em memória através do `MemoryStore`.
 
 ## Integrantes do Grupo
 
-- **Fernando Ribeiro Todaro - 312411785**  
-- **Bruna Izabel Uchechukwu Tony - 312410474**  
-- **Miguel Henrique Semensato - 312411876**
+- **Fernando Ribeiro Todaro**  
+- **Bruna Izabel Uchechukwu Tony**  
+- **Miguel Henrique Semensato**
 
 ---
 
