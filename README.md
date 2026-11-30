@@ -10,6 +10,17 @@ Sistema web de simulação bancária desenvolvido como Projeto Integrador, unind
 - **Saldo e extrato:** consulta de saldo atual e extrato detalhado.
 - **Armazenamento em memória:** persistência leve via `MemoryStore` com carga inicial automática de usuários para teste.
 
+## Capturas de Tela
+
+### Tela Inicial (Opções)
+<img width="1910" height="983" alt="SBSP HOME" src="https://github.com/user-attachments/assets/d919dc91-0d70-42ca-bda6-935fba76c679" />
+
+### Personalização do Plano
+<img width="1910" height="981" alt="SBSP PLANO" src="https://github.com/user-attachments/assets/765e35ba-152c-462a-96e8-80c94447155f" />
+
+### Pagamento PIX
+<img width="1910" height="979" alt="SBSP PIX" src="https://github.com/user-attachments/assets/ef403146-fe3a-4d56-9e8d-295a9e8430f2" />
+
 ## Tecnologias Utilizadas
 
 **Front-end:**
